@@ -42,16 +42,6 @@ tasks:
           DOCKER_ARGS: -it -p 1313:1313
     silent: true
 
-  release:
-    desc: Sync Hugo module dependencies to package.json
-    cmds:
-      - echo "📦 Syncing Hugo module dependencies..."
-      - task: docker-build
-        vars: { TARGET: release }
-      - task: docker-run
-        vars: { TARGET: release }
-    silent: true
-
   docs:
     desc: Build the documentation site
     cmds:
@@ -68,7 +58,7 @@ tasks:
     desc: Clean all Docker images and generated files
     cmds:
       - echo "🧹 Cleaning up..."
-      - docker rmi {{.NAME}}:dev {{.NAME}}:release {{.NAME}}:docs 2>/dev/null || true
+      - docker rmi {{.NAME}}:dev {{.NAME}}:docs 2>/dev/null || true
       - rm -rf node_modules exampleSite/node_modules
       - rm -rf public
       - rm -rf exampleSite/public

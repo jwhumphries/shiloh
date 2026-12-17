@@ -22,13 +22,6 @@ Starts the development environment in Docker:
 - Hugo Pipes compiles Tailwind CSS and bundles JS on-the-fly with live reload
 - Auto-cleans `node_modules` on exit
 
-### Sync Dependencies
-```bash
-task release
-```
-Syncs Hugo module dependencies to package.json:
-- Runs `hugo mod npm pack` to update package.json with all required npm dependencies
-
 ### Building Documentation Site
 ```bash
 task docs
@@ -46,22 +39,22 @@ task clean
 Removes all Docker images and generated files (node_modules, public, resources).
 
 ### Local Development (without Docker)
+Needs Hugo 0.158+ (extended), Go, and Node.js 22+ with npm. The theme's
+packages live in `package.hugo.json`; there is no root `package.json`.
 ```bash
-npm install           # Install dependencies
-hugo server           # Start dev server (Hugo Pipes handles CSS)
-hugo                  # Build site
-hugo mod npm pack     # Sync Hugo module deps to package.json
+cd exampleSite
+hugo mod npm pack --theme shiloh --themesDir ../..   # writes package.json from package.hugo.json
+npm install
+hugo server --theme shiloh --themesDir ../..
 ```
 
 ## Architecture
 
 ### Build System
-Docker multi-stage builds with three targets:
+Docker multi-stage builds with two targets, both on the pinned official Hugo image (Go, Node.js, npm):
 - **`dev`** - Development server with live reload
-- **`release`** - Syncs Hugo module dependencies
 - **`docs`** - Static site builder
-
-All stages use the Hugo image with Tailwind CLI binary. Entrypoint scripts are in `scripts/docker/`.
+ Entrypoint scripts are in `scripts/docker/`.
 
 ### CSS Build Pipeline (Hugo Pipes)
 - **Source**: `assets/css/main.css` - Tailwind v4's `@import "tailwindcss"` syntax
