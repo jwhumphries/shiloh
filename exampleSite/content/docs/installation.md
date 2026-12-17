@@ -58,7 +58,7 @@ hugo mod npm pack
 bun install --linker hoisted
 ```
 
-Install `node_modules` in the site root: Hugo only reads packages below the site's working directory. With bun, use the hoisted linker, because Hugo rejects packages under bun's default `node_modules/.bun/` store. The Tailwind CLI needs Node.js to run; it does not run under bun.
+Install `node_modules` in the site root: Hugo only reads packages below the site's working directory. With bun, use the hoisted linker, because Hugo rejects packages under bun's default `node_modules/.bun/` store. Hugo still needs Node.js 22 or later: it starts `node` itself to run the Tailwind CLI, with options bun does not support.
 
 ### Security Policy
 
