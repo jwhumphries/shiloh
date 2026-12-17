@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../hugo_stats.json";
+@source "hugo_stats.json";
 
 /* Fira Code Variable - Monospace font for code mode */
 @font-face {
