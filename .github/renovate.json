@@ -1,13 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>jwhumphries/renovate-config"
+    "github>jwhumphries/renovate-config:grouped"
   ],
   "baseBranchPatterns": [
     "dev"
   ],
-  "minimumReleaseAge": "1 day",
-  "platformAutomerge": true,
   "npm": {
     "managerFilePatterns": [
       "/(^|/)package\\.hugo\\.json$/"
@@ -15,17 +13,7 @@
   },
   "packageRules": [
     {
-      "description": "Automerge minor changes",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
-      ],
-      "automerge": true
-    },
-    {
-      "description": "Ignore package.json (generated from package.hugo.json)",
+      "description": "package.json is generated from package.hugo.json by hugo mod npm pack",
       "matchFileNames": [
         "package.json"
       ],
