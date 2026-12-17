@@ -1,5 +1,5 @@
 baseURL = "https://shiloh.johnhumphries.dev/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Shiloh"
 theme = "shiloh"
 
@@ -26,7 +26,7 @@ enableRobotsTXT = true
 [module]
   [module.hugoVersion]
     extended = true
-    min = "0.152.0"
+    min = "0.158.0"
 
 [taxonomies]
   tag = "tags"

@@ -6,7 +6,7 @@ homepage = "https://github.com/jwhumphries/shiloh/"
 demosite = "https://shiloh.johnhumphries.dev/"
 tags = ["blog", "personal", "tailwindcss", "daisyui", "responsive", "minimal"]
 features = ["responsive", "dark-mode", "tailwindcss-v4", "daisyui", "search"]
-min_version = "0.151.0"
+min_version = "0.158.0"
 
 [author]
   name = "John Humphries"

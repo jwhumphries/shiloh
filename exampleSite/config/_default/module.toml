@@ -1,6 +1,6 @@
 [hugoVersion]
   extended = true
-  min = "0.152.0"
+  min = "0.158.0"
 
 # Default mounts (required when defining any custom mounts)
 [[mounts]]

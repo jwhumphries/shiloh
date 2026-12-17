@@ -7,7 +7,7 @@ description: "How to install the Shiloh theme."
 
 ## Requirements
 
-- Hugo 0.152.0 or later (extended edition)
+- Hugo 0.158.0 or later (extended edition)
 - Go 1.21+ (for Hugo modules)
 - bun (or npm) to install the theme's packages, and Node.js to run the Tailwind CLI
 
