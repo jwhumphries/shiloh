@@ -9,8 +9,7 @@ description: "How to install the Shiloh theme."
 
 - Hugo 0.152.0 or later (extended edition)
 - Go 1.21+ (for Hugo modules)
-- npm (Node Package Manager) in your build environment
-- tailwindcss v4 installed (can be included via `package.hugo.json`)
+- bun (or npm) to install the theme's packages, and Node.js to run the Tailwind CLI
 
 ## Using Hugo Modules
 
@@ -52,7 +51,23 @@ The theme relies on Hugo pipes to build and compile CSS and JS. You must update 
 
 ### Build Environment
 
-Ensure `npm` and `tailwindcss` (v4) are available in your build environment. You can include a `package.hugo.json` file in the root of your Hugo project that includes `tailwindcss`.
+The theme's `package.hugo.json` brings in Tailwind CSS v4, daisyUI and its other packages. From your site root, generate `package.json` and install it:
+
+```bash
+hugo mod npm pack
+bun install --linker hoisted
+```
+
+Install `node_modules` in the site root: Hugo only reads packages below the site's working directory. With bun, use the hoisted linker, because Hugo rejects packages under bun's default `node_modules/.bun/` store. The Tailwind CLI needs Node.js to run; it does not run under bun.
+
+### Security Policy
+
+Hugo 0.172 and later no longer allow `tailwindcss` to run by default. Allow it in `config/_default/security.toml`:
+
+```toml
+[exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+```
 
 ### Build Configuration
 
