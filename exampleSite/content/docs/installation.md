@@ -9,7 +9,7 @@ description: "How to install the Shiloh theme."
 
 - Hugo 0.158.0 or later (extended edition)
 - Go 1.21+ (for Hugo modules)
-- bun (or npm) to install the theme's packages, and Node.js to run the Tailwind CLI
+- Node.js 22 or later and npm (the official Hugo image includes both)
 
 ## Using Hugo Modules
 
@@ -55,10 +55,10 @@ The theme's `package.hugo.json` brings in Tailwind CSS v4, daisyUI and its other
 
 ```bash
 hugo mod npm pack
-bun install --linker hoisted
+npm install
 ```
 
-Install `node_modules` in the site root: Hugo only reads packages below the site's working directory. With bun, use the hoisted linker, because Hugo rejects packages under bun's default `node_modules/.bun/` store. Hugo still needs Node.js 22 or later: it starts `node` itself to run the Tailwind CLI, with options bun does not support.
+Install `node_modules` in the site root: Hugo only reads packages below the site's working directory.
 
 ### Security Policy
 

@@ -17,6 +17,6 @@ A custom [Hugo](https://gohugo.io) theme built with Tailwind CSS v4 and daisyUI.
 
 ## Installation Requirements
 
-This theme requires **Hugo 0.158.0+ (extended)** and a build environment with **bun** (or npm) and **Node.js**. Hugo 0.172+ also needs `tailwindcss` in `security.exec.allow`.
+This theme requires **Hugo 0.158.0+ (extended)** and a build environment with **Node.js 22+** and **npm** (the official Hugo image has both). Hugo 0.172+ also needs `tailwindcss` in `security.exec.allow`.
 
 Users must also configure the security policy, build stats, cache busting, and module mounts in their site configuration. See the [documentation](https://shiloh.johnhumphries.dev/docs/installation/) for full details.
