@@ -9,4 +9,4 @@ package-lock.json
 exampleSite/node_modules/
 exampleSite/packages/
 exampleSite/package.json
-exampleSite/bun.lock
+exampleSite/hugo_stats.json
