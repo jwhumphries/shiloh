@@ -10,14 +10,5 @@
     "managerFilePatterns": [
       "/(^|/)package\\.hugo\\.json$/"
     ]
-  },
-  "packageRules": [
-    {
-      "description": "package.json is generated from package.hugo.json by hugo mod npm pack",
-      "matchFileNames": [
-        "package.json"
-      ],
-      "enabled": false
-    }
-  ]
+  }
 }

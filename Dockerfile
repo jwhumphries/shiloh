@@ -9,10 +9,6 @@ EXPOSE 1313
 COPY --chmod=755 scripts/docker/dev.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 
-FROM hugo AS release
-COPY --chmod=755 scripts/docker/release.sh /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
-
 FROM hugo AS docs
 COPY --chmod=755 scripts/docker/docs.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
