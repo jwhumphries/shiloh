@@ -8,7 +8,7 @@
 */ -}}
 {{- $id := printf "preview-%d" (index (seq 1000000 | shuffle) 0) }}
 {{- $code := trim .Inner "\n\r" }}
-<div class="not-prose my-6">
+<div class="my-6">
   <div class="tabs tabs-lift">
     <input type="radio" name="{{ $id }}" class="tab" aria-label="Preview" checked="checked" />
     <div class="tab-content bg-base-100 border-base-300 rounded-box p-6">
