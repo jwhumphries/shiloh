@@ -1,0 +1,3 @@
+# Hugo 0.17x dropped tailwindcss from the default exec allowlist.
+[exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

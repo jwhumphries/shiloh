@@ -2,7 +2,7 @@
 {{- if and $fragments $fragments.Headings }}
 {{- $rootHeadings := (index $fragments.Headings 0).Headings }}
 {{- if $rootHeadings }}
-<aside class="toc-sidebar hidden lg:block">
+<aside class="hidden lg:block">
   <div class="sticky top-4">
     <nav class="max-h-[calc(100vh-8rem)] overflow-y-auto" id="toc-nav" data-no-swup>
       <ul class="text-sm leading-6">
@@ -13,14 +13,14 @@
         {{- range $rootHeadings }}
           {{- $hasChildren := and .Headings (gt (len .Headings) 0) }}
         <li>
-          <a href="#{{ .ID }}" class="toc-link text-base-content/70 hover:text-base-content block py-1">
+          <a href="#{{ .ID }}" class="text-base-content/70 hover:text-base-content block py-1">
             {{ .Title }}
           </a>
           {{- if $hasChildren }}
           <ul>
             {{- range .Headings }}
             <li class="ms-4">
-              <a href="#{{ .ID }}" class="toc-link text-base-content/60 hover:text-base-content flex items-center gap-2 py-0.5">
+              <a href="#{{ .ID }}" class="text-base-content/60 hover:text-base-content flex items-center gap-2 py-0.5">
                 <span class="icon-[tabler--point] size-3"></span>
                 {{ .Title }}
               </a>

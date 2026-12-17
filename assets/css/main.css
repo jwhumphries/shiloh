@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@source "../../hugo_stats.json";
+@source "hugo_stats.json";
 
 /* Fira Code Variable - Monospace font for code mode */
 @font-face {
@@ -1011,4 +1011,4 @@ dialog.modal[open] {
    This import is processed by Tailwind, so @apply and @theme are available.
    ============================================================================ */
 
-@import "custom.css";
+@import "./custom.css";
